@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher Dashboard - EduConnect</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <h2>EduConnect</h2>
+            </div>
+            <nav class="nav-menu">
+                <ul>
+                    <li class="active" data-section="overview">
+                        <i class="fas fa-tachometer-alt"></i> Overview
+                    </li>
+                    <li data-section="subjects">
+                        <i class="fas fa-book"></i> My Subjects
+                    </li>
+                    <li data-section="attendance">
+                        <i class="fas fa-clipboard-check"></i> Attendance
+                    </li>
+                    <li data-section="notes">
+                        <i class="fas fa-sticky-note"></i> Notes
+                    </li>
+                    <li data-section="students">
+                        <i class="fas fa-users"></i> Students
+                    </li>
+                </ul>
+            </nav>
+            <div class="user-profile">
+                <img src="https://ui-avatars.com/api/?name=Teacher" alt="Teacher">
+                <div class="user-info">
+                    <span class="user-name">Loading...</span>
+                    <span class="user-role">Teacher</span>
+                </div>
+                <button id="logout-btn" class="btn-logout">
+                    <i class="fas fa-sign-out-alt"></i>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-bar">
+                <div class="search-bar">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Search...">
+                </div>
+                <div class="notifications">
+                    <i class="fas fa-bell"></i>
+                    <span class="badge">3</span>
+                </div>
+            </header>
+
+            <!-- Dashboard Sections -->
+            <div class="dashboard-section" id="overview-section">
+                <h2>Overview</h2>
+                <div class="stats-container">
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background-color: #e3f2fd;">
+                            <i class="fas fa-book" style="color: #1976d2;"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Subjects</h3>
+                            <p class="stat-value" id="subject-count">0</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background-color: #e8f5e9;">
+                            <i class="fas fa-users" style="color: #388e3c;"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Students</h3>
+                            <p class="stat-value" id="student-count">0</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background-color: #fff3e0;">
+                            <i class="fas fa-clipboard-check" style="color: #f57c00;"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Attendance Today</h3>
+                            <p class="stat-value">-</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="recent-activity">
+                    <h3>Recent Activity</h3>
+                    <div class="activity-list" id="recent-activity">
+                        <div class="activity-item">
+                            <div class="activity-icon">
+                                <i class="fas fa-book"></i>
+                            </div>
+                            <div class="activity-details">
+                                <p>No recent activity</p>
+                                <span class="activity-time">Just now</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dashboard-section hidden" id="subjects-section">
+                <div class="section-header">
+                    <h2>My Subjects</h2>
+                    <button class="btn btn-primary" id="add-subject-btn">
+                        <i class="fas fa-plus"></i> Add Subject
+                    </button>
+                </div>
+                <div class="subjects-grid" id="subjects-container">
+                    <!-- Subjects will be loaded here -->
+                </div>
+            </div>
+
+            <!-- Other sections will be added here -->
+            
+        </main>
+    </div>
+
+    <!-- Modals -->
+    <div class="modal" id="add-subject-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add New Subject</h3>
+                <span class="close-modal">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="add-subject-form">
+                    <div class="form-group">
+                        <label for="subject-name">Subject Name</label>
+                        <input type="text" id="subject-name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="subject-code">Subject Code</label>
+                        <input type="text" id="subject-code" required>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary close-modal">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Add Subject</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script src="js/teacher.js"></script>
+</body>
+</html>

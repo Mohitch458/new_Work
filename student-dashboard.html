@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard - EduConnect</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <h2>EduConnect</h2>
+            </div>
+            <nav class="nav-menu">
+                <ul>
+                    <li class="active" data-section="overview">
+                        <i class="fas fa-tachometer-alt"></i> Overview
+                    </li>
+                    <li data-section="subjects">
+                        <i class="fas fa-book"></i> My Subjects
+                    </li>
+                    <li data-section="attendance">
+                        <i class="fas fa-clipboard-check"></i> Attendance
+                    </li>
+                    <li data-section="notes">
+                        <i class="fas fa-sticky-note"></i> Notes
+                    </li>
+                </ul>
+            </nav>
+            <div class="user-profile">
+                <img src="https://ui-avatars.com/api/?name=Student" alt="Student">
+                <div class="user-info">
+                    <span class="user-name">Loading...</span>
+                    <span class="user-role">Student</span>
+                </div>
+                <button id="logout-btn" class="btn-logout">
+                    <i class="fas fa-sign-out-alt"></i>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-bar">
+                <div class="search-bar">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="search-notes" placeholder="Search notes...">
+                </div>
+                <div class="notifications">
+                    <i class="fas fa-bell"></i>
+                    <span class="badge" id="notification-count">0</span>
+                </div>
+            </header>
+
+            <!-- Dashboard Sections -->
+            <div class="dashboard-section" id="overview-section">
+                <h2>Welcome back, <span id="student-name">Student</span>!</h2>
+                
+                <div class="stats-container">
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background-color: #e3f2fd;">
+                            <i class="fas fa-book" style="color: #1976d2;"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Enrolled Subjects</h3>
+                            <p class="stat-value" id="enrolled-subjects">0</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background-color: #e8f5e9;">
+                            <i class="fas fa-percentage" style="color: #388e3c;"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Overall Attendance</h3>
+                            <p class="stat-value" id="overall-attendance">0%</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background-color: #fff3e0;">
+                            <i class="fas fa-sticky-note" style="color: #f57c00;"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Available Notes</h3>
+                            <p class="stat-value" id="available-notes">0</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="upcoming-classes">
+                    <div class="section-header">
+                        <h3>Today's Classes</h3>
+                        <span class="view-all">View All</span>
+                    </div>
+                    <div class="class-list" id="todays-classes">
+                        <!-- Today's classes will be loaded here -->
+                        <div class="empty-state">
+                            <i class="fas fa-calendar-alt"></i>
+                            <p>No classes scheduled for today</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dashboard-section hidden" id="subjects-section">
+                <div class="section-header">
+                    <h2>My Subjects</h2>
+                </div>
+                <div class="subjects-list" id="subjects-container">
+                    <!-- Enrolled subjects will be loaded here -->
+                </div>
+            </div>
+
+            <div class="dashboard-section hidden" id="attendance-section">
+                <div class="section-header">
+                    <h2>My Attendance</h2>
+                    <div class="attendance-filters">
+                        <select id="subject-filter">
+                            <option value="all">All Subjects</option>
+                        </select>
+                        <select id="month-filter">
+                            <option value="all">All Time</option>
+                            <!-- Months will be populated by JavaScript -->
+                        </select>
+                    </div>
+                </div>
+                <div class="attendance-summary">
+                    <div class="attendance-stats">
+                        <div class="stat">
+                            <span class="stat-value" id="present-days">0</span>
+                            <span class="stat-label">Present</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-value" id="absent-days">0</span>
+                            <span class="stat-label">Absent</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-value" id="attendance-percentage">0%</span>
+                            <span class="stat-label">Attendance</span>
+                        </div>
+                    </div>
+                    <div class="attendance-calendar" id="attendance-calendar">
+                        <!-- Calendar will be populated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+
+            <div class="dashboard-section hidden" id="notes-section">
+                <div class="section-header">
+                    <h2>Study Materials</h2>
+                    <select id="subject-filter-notes">
+                        <option value="all">All Subjects</option>
+                    </select>
+                </div>
+                <div class="notes-container" id="notes-container">
+                    <!-- Notes will be loaded here -->
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Note Preview Modal -->
+    <div class="modal" id="note-preview-modal">
+        <div class="modal-content note-preview">
+            <div class="modal-header">
+                <h3 id="note-preview-title"></h3>
+                <span class="close-modal">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="note-meta">
+                    <span id="note-subject"></span>
+                    <span id="note-date"></span>
+                </div>
+                <div class="note-content" id="note-content">
+                    <!-- Note content will be loaded here -->
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary close-modal">Close</button>
+                <button class="btn btn-primary" id="download-note">
+                    <i class="fas fa-download"></i> Download
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script src="js/student.js"></script>
+</body>
+</html>
